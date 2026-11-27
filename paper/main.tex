@@ -1,0 +1,770 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\BS}{B_{\mathrm S}}
+\newcommand{\Bw}{B_{\wedge}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Nm}{\mathrm{N}}
+
+\title{An explicit primitive Bloch class for the cubic field\\ of discriminant $-44$}
+\author{Sumit Kumar Jha\\[2pt]
+\small Plot No.~78, Jal Shakti Vihar, Phase II, Greater Noida, Uttar Pradesh, India\\
+\small \texttt{sumitkumarjha75@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K=\Q(t)$ with $t^3=t^2+t+1$; this is the cubic field of discriminant $-44$, sometimes called the tribonacci field. We prove that the explicit element $\beta=4[t]-[t^2]$ generates Suslin's integral Bloch group of $K$ modulo its torsion subgroup. In other words, $\beta$ is not merely of finite index, but a generator. An exact triangulation of a closed arithmetic hyperbolic $3$-manifold computes its dilogarithm value $V$ and gives $\zeta_K(2)=4\pi^4V/(3\cdot44^{3/2})$. To show that the index is $1$, we use specialization to finite fields for the primes $2,3,5,7,11$, and Iwasawa theory over $\Q(\sqrt{-11})$, via a Galois-descent argument, for all larger primes. We also show that the integral comparison map from the Bloch group to $K_3(\cO_K)$ modulo torsion, defined using relative $K$-theory, is an isomorphism; its $2$-primary part is settled by comparing two relative classes modulo $7$, one over $K$ and one over $\Q(\sqrt{-7})$. Finally, we determine how the lattice of regulator values changes for the more common exterior-square version of the Bloch group.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Bloch group; dilogarithm; cubic field; Dedekind zeta function; integral regulator; elliptic units.
+
+\noindent\textbf{MSC 2020.} Primary 19F27; Secondary 11R42, 11R70, 57K32.
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{Background}
+Zagier \cite{Zagier} related the value $\zeta_F(2)$ of the Dedekind zeta function of a number field $F$ to dilogarithms of algebraic numbers: up to an elementary factor it is a determinant of values of the Bloch--Wigner dilogarithm on the \emph{Bloch group} of $F$. For a field with one complex place this determinant is a single number $D(\beta)$, for a suitable element $\beta$. An explicit identity of this kind does not, by itself, say whether $\beta$ \emph{generates} the Bloch group modulo torsion, or only a subgroup of finite index. That question requires control of the index at every prime, and a precise convention for the Bloch group. This paper answers it for one field.
+
+\subsection{Notation}
+For a number field $F$, $\cO_F$ is its ring of integers, $\zeta_F$ its Dedekind zeta function, and $(r_1(F),r_2(F))$ its signature: the number of real embeddings and of pairs of complex conjugate non-real embeddings. For an abelian group $A$, $A_\tors$ is its torsion subgroup and $A_\tf=A/A_\tors$. An element of a free abelian group is \emph{primitive} if the quotient by the subgroup it generates is torsion-free, that is, if it is part of a basis. $K_i$ denotes Quillen's algebraic $K$-groups and $K_3^M$ Milnor's third $K$-group; the \emph{indecomposable} part of $K_3$ is $K_3(F)_\ind=\operatorname{coker}(K_3^M(F)\to K_3(F))$. For a number field $F$ we write $\Lambda(F)=K_3(\cO_F)_\tf$; it is free of rank $r_2(F)$ by Borel's theorem. A bar over an element denotes its image in a quotient group named in the context.
+
+The field of this paper is
+\begin{equation}\label{eq:K}
+K=\Q(t),\qquad t^3-t^2-t-1=0,
+\end{equation}
+of discriminant $-44$ and signature $(1,1)$. We fix the complex embedding with $\operatorname{Im}t>0$.
+
+\subsection{Bloch groups}
+For a field $F$ with at least four elements, the \emph{pre-Bloch group} $\cP(F)$ is the free abelian group on symbols $[x]$, $x\in F\setminus\{0,1\}$, modulo the five-term relations \eqref{eq:fiveterm} below. Let
+\[
+T(F)=\frac{F^\times\otimes_\Z F^\times}{\langle x\otimes y+y\otimes x\rangle},
+\]
+the symmetric tensor quotient. We use \emph{Suslin's Bloch group}
+\[
+\BS(F)=\ker\bigl(\cP(F)\to T(F),\ [x]\mapsto x\otimes(1-x)\bigr).
+\]
+In $T(F)$ an element $x\otimes x$ need not vanish, but it has order dividing $2$. The more common \emph{exterior-square} version is
+\[
+\Bw(F)=\ker\Bigl(\cP(F)\to\textstyle\bigwedge^2_\Z F^\times,\ [x]\mapsto x\wedge(1-x)\Bigr),
+\]
+in which $x\wedge x=0$; clearly $\BS(F)\subseteq\Bw(F)$.
+
+\subsection{Results}
+Put
+\[
+\beta=4[t]-[t^2],\qquad C_K=2[1/2],
+\]
+and let $D$ be the Bloch--Wigner dilogarithm (Section~\ref{sec:geometry}). Put $V=D(\beta)=4D(t)-D(t^2)$. We recall in Section~\ref{sec:bloch} that $C_K=[x]+[1-x]$ for every $x\in K\setminus\{0,1\}$.
+
+\begin{theorem}\label{thm:main}
+\begin{equation}\label{eq:main}
+\BS(K)=\Z\beta\oplus\langle C_K\rangle,\qquad\langle C_K\rangle\cong\Z/6\Z .
+\end{equation}
+Moreover $V>0$ and
+\begin{equation}\label{eq:zeta}
+D(\BS(K))=V\Z,\qquad\zeta_K(2)=\frac{4\pi^4}{3\cdot44^{3/2}}V,\qquad\zeta_K'(-1)=\frac V{12\pi}.
+\end{equation}
+\end{theorem}
+
+Numerically $V=3.1772932786\ldots$, the volume of the manifold $\cN$ of Section~\ref{sec:geometry}.
+
+The difference between the two Bloch groups is visible in a short identity. Set
+\begin{equation}\label{eq:bc}
+b=\frac2{1-t},\qquad c=\frac{t-1}{2t},\qquad\gamma=[b]+[c].
+\end{equation}
+We show that $\beta=2\gamma$ in $\cP(K)$, although $\gamma\notin\BS(K)$; but $\gamma\in\Bw(K)$.
+
+\begin{corollary}\label{cor:wedge}
+The group $\Bw(K)_\tf$ is generated by $\bar\gamma$. The inclusion $\BS(K)\subseteq\Bw(K)$ induces an inclusion of index two on torsion-free quotients, and $D(\Bw(K))=(V/2)\Z$.
+\end{corollary}
+
+Let $\Psi$ be the integral comparison map of Section~\ref{sec:index}, defined using relative $K$-theory.
+
+\begin{theorem}\label{thm:K3}
+The map $\Psi:\BS(K)/\langle C_K\rangle\to\Lambda(K)$ is an isomorphism; in particular $\Psi(\bar\beta)$ generates $\Lambda(K)$. Moreover
+\[
+K_3(\cO_K)\cong\Z\oplus\Z/48\Z,\qquad R_2(K)=\frac V{2\pi},\qquad\zeta_K'(-1)=\frac{R_2(K)}6,
+\]
+where $R_2$ is the Beilinson regulator covolume normalized by $\Z(1)=2\pi i\Z$. Thus the precise Lichtenbaum formula holds for $K$ at $s=-1$.
+\end{theorem}
+
+\subsection{Method and relation to earlier work}
+\emph{Geometry.} The geometric input is the closed arithmetic hyperbolic $3$-manifold $\cN=s781(-1,2)$, obtained by Dehn filling the cusped census manifold $s781$ along the slope $(-1,2)$; it is the manifold $X_5$ of Jones and Reid \cite{JonesReid}, and the census identification is due to Champanerkar, Lewis, Lipyanskiy and Meltzer \cite{CLLM}. The signed-simplex construction of Neumann and Yang \cite{NeumannYang} gives its Bloch invariant. We give an exact certificate (Appendix~\ref{app:triangulation}) for the triangulation and its holonomy, and we keep track of the integral relations among the symbols, which is what the index question needs.
+
+\emph{The index of $\beta$.} The integral comparison of Bloch groups with $K_3$ of Burns, de Jeu, Gangl, Rahm and Yasaki \cite{BdJGRY} is essential. Their explicit generators concern imaginary quadratic fields; the field \eqref{eq:K} is a non-Galois cubic field. Huang \cite{Huang} constructs full-rank subgroups for certain CM fields. Here the aim is the exact index of a specified class. Theorem~\ref{thm:K3} verifies \cite[Conjecture~3.33]{BdJGRY} for $K$. The abstract comparison between Bloch groups and $K_3^\ind$ is due to Suslin \cite{Suslin}, and Zickert \cite[Theorems~1.1--1.3]{Zickert} gives an extended Bloch group, explicit torsion classes and geometric lifts; these results do not identify our map $\Psi$ with an integral inverse to Suslin's map (see \cite[Remark~3.34]{BdJGRY}).
+
+The proof has two arithmetic parts. Specialization to finite fields gives characters that detect $\beta$ at the primes $2,3,5,7,11$ (Section~\ref{sec:special}). For every other prime $p$, the Galois closure $M$ of $K$ is a cubic ray class extension of $E=\Q(\sqrt{-11})$, and the $p$-part of the special-value formula for $M$ follows from the characterwise main conjecture of Johnson-Leung and Kings \cite{JLK} and the descent theorem of Johnson-Leung \cite{JL}; an explicit isomorphism of permutation modules then transfers the formula from $M$ to $K$ (Sections~\ref{sec:descent}--\ref{sec:largep}). For the comparison theorem we extend this descent to the remaining odd primes, using the vanishing theorem of Oukhaba and Vigui\'e \cite{OV} at the split prime $3$, and settle the prime $2$ by comparing two relative $K$-theory classes, one over $K$ and one over $\Q(\sqrt{-7})$, after reduction to $\F_7$ (Section~\ref{sec:comparison}).
+
+Brauer--Kuroda relations for second regulators, including the one for $S_3$, were studied by Browkin and Gangl \cite[Section~7, Example~3, and Section~10]{BrowkinGangl}. Guo and Qin \cite[Theorem~4.3]{GuoQin} proved that for a non-real dihedral extension of degree $2p$, $p$ an odd prime, a certain subfield-lattice index divides $p$; with $p=3$ this applies to the Galois closure of $K$. That index (of the sum of images from the subfields in the torsion-free extended Bloch group) differs from the index of $\beta$ in $\BS(K)$ and from the index of $\Psi$. The relation between reduction modulo $2$ in $K_3^\ind$ and the Tate kernel is recalled in \cite[Section~3, (3.6)]{GuoQin}.
+
+\subsection{Organisation}
+Section~\ref{sec:bloch} proves the integral identities for $\beta$ and $\gamma$ and computes the torsion of $\BS(K)$. Section~\ref{sec:geometry} computes $V$ and $\zeta_K(2)$ from the triangulation. Section~\ref{sec:special} excludes the primes $2,3,5,7,11$ from the index. Sections~\ref{sec:descent} and~\ref{sec:largep} handle the larger primes and complete the proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:wedge}. Section~\ref{sec:comparison} proves Theorem~\ref{thm:K3}. The appendices contain the finite certificates, and Appendix~\ref{app:verification} describes the accompanying scripts.
+
+%======================================================================
+\section{Integral Bloch identities}\label{sec:bloch}
+%======================================================================
+
+For a field $F$ with at least four elements write $F^\flat=F\setminus\{0,1\}$. The group $\cP(F)$ is the free abelian group on $F^\flat$ modulo the five-term relations
+\begin{equation}\label{eq:fiveterm}
+[x]-[y]+\Bigl[\frac yx\Bigr]-\Bigl[\frac{1-x^{-1}}{1-y^{-1}}\Bigr]+\Bigl[\frac{1-x}{1-y}\Bigr]=0\qquad(x,y\in F^\flat,\ x\ne y).
+\end{equation}
+Write $x\odot y$ for the class of $x\otimes y$ in $T(F)$, and let $\delta_S[x]=x\odot(1-x)$ and $\delta_\wedge[x]=x\wedge(1-x)$; their kernels on $\cP(F)$ are $\BS(F)$ and $\Bw(F)$. We use the standard consequences of \eqref{eq:fiveterm} (see \cite[Sections~3.3.4--3.3.5]{BdJGRY} or \cite{Suslin}):
+\begin{equation}\label{eq:std}
+C_F=[x]+[1-x],\quad6C_F=0,\qquad\psi_F(x)=[x]+[x^{-1}],\quad2\psi_F(x)=0 .
+\end{equation}
+Here $C_F$ does not depend on $x$, and $\psi_F$, extended by $\psi_F(1)=0$, is a homomorphism from $F^\times$ to $\cP(F)$.
+
+\begin{proposition}\label{prop:beta2gamma}
+For $\beta=4[t]-[t^2]$ and $\gamma=[b]+[c]$ as in \eqref{eq:bc},
+\[
+\beta=2\gamma\ \text{in }\cP(K),\qquad\delta_S\gamma=t\odot t\ne0,\qquad\delta_S\beta=0 .
+\]
+In particular $\gamma\in\Bw(K)$ but $\gamma\notin\BS(K)$.
+\end{proposition}
+
+\begin{proof}
+Write $v=t-1$. The cubic equation gives
+\begin{equation}\label{eq:units}
+t^2v^3=2,\quad1+t=t^2v,\quad b=-t^2v^2,\quad1-b=t^2,\quad c=t^{-3}v^{-2},\quad1-c=t^{-1}v^{-2}.
+\end{equation}
+Since $bc=-1/t$, the relation \eqref{eq:fiveterm} at $(x,y)=(b,bc)$ becomes $\gamma=[-1/t]+[1/2]-[t/v]$. Using \eqref{eq:std} and $1-t/v=1/(1-t)$,
+\[
+\gamma=[t]-[-t]+\psi_K(-t)+\psi_K(1-t)-3[1/2].
+\]
+Since $2[1/2]=C_K$, doubling gives $2\gamma=2[t]-2[-t]-3C_K$. On the other hand, \eqref{eq:fiveterm} at $(t,t^2)$ gives $2[t]-[t^2]-[t/(1+t)]+[1/(1+t)]=0$, and complementation and inversion turn this into $[t^2]=2[t]+2[-t]-3C_K$. Thus $\beta=2[t]-2[-t]+3C_K=2\gamma$ (recall $6C_K=0$).
+
+Expanding \eqref{eq:units} in $T(K)$, and using that $(-1)\odot x$ and $x\odot x$ have order dividing $2$, gives
+\[
+\delta_S[b]=-4\,t\odot v,\qquad\delta_S[c]=t\odot t+4\,t\odot v ,
+\]
+so $\delta_S\gamma=t\odot t$ and $\delta_S\beta=2\delta_S\gamma=0$. In $\bigwedge^2K^\times$ the term $t\wedge t$ vanishes, so $\gamma\in\Bw(K)$.
+
+It remains to see $t\odot t\ne0$. The polynomial \eqref{eq:K} has the simple root $3$ modulo $7$, giving an embedding $K\hookrightarrow\Q_7$ with $t\equiv3\pmod7$. For $x\in K^\times$ let $\epsilon(x)\in\F_2$ be the quadratic character, written additively, of the residue of $7^{-\operatorname{ord}_7(x)}x$. The rule $x\odot y\mapsto\epsilon(x)\epsilon(y)$ defines a homomorphism $T(K)\to\F_2$, and it sends $t\odot t$ to $1$ because $3$ is not a square modulo $7$.
+\end{proof}
+
+\begin{lemma}\label{lem:torsion}
+The group $\BS(K)$ has rank one, and its torsion subgroup is $\langle C_K\rangle\cong\Z/6\Z$.
+\end{lemma}
+
+\begin{proof}
+By the rational root test the polynomial \eqref{eq:K} is irreducible; its discriminant is $-44$. The only possible nontrivial index $[\cO_K:\Z[t]]$ is $2$, which would give field discriminant $-11$, contradicting the Minkowski bound $8\sqrt{11}/(9\pi)<1$. So $\cO_K=\Z[t]$ and the discriminant of $K$ is $-44$. Since the discriminant is not a square, the Galois closure has group $S_3$; as $K/\Q$ is cubic and not Galois, $K$ has no nontrivial abelian subfield. The torsion formula of \cite[Proposition~3.27]{BdJGRY}, with the description of $C_K$ preceding their Theorem~3.23, gives $2$- and $3$-primary parts of orders $2$ and $3$ and no other torsion. The rank is $r_2(K)=1$ by Borel's theorem and Suslin's exact sequence.
+\end{proof}
+
+%======================================================================
+\section{The geometric regulator}\label{sec:geometry}
+%======================================================================
+
+Let $\operatorname{Li}_2$ be the analytic continuation of $\sum_{n\ge1}z^n/n^2$ from $|z|<1$ to $\C\setminus[1,\infty)$. With the principal argument, the \emph{Bloch--Wigner dilogarithm} is
+\[
+D(z)=\operatorname{Im}\operatorname{Li}_2(z)+\arg(1-z)\log|z|,
+\]
+extended continuously to the real axis. It is single-valued, satisfies the five-term relation, and so induces a homomorphism $D:\cP(K)\to\R$ through the fixed complex embedding. It satisfies $D(\bar z)=-D(z)$, $D(1-z)=-D(z)$ and $D(1/z)=-D(z)$, and $D(z)>0$ for $\operatorname{Im}z>0$.
+
+\begin{proposition}\label{prop:regulator}
+For $V=D(\beta)$ one has $V>0$, $\zeta_K(2)=4\pi^4V/(3\cdot44^{3/2})$ and $\zeta_K'(-1)=V/(12\pi)$.
+\end{proposition}
+
+\begin{proof}
+\emph{The manifold.} Let $\cN=s781(-1,2)$. Jones and Reid \cite[Section~4 and Table~1]{JonesReid} show that $\cN$ is arithmetic with invariant trace field $K$, with quaternion algebra whose finite ramification is at the prime of norm $2$, type number one, and fundamental group of index $48$ in the normalizer of a maximal order of minimal covolume. Their volume formula gives
+\begin{equation}\label{eq:vol}
+\operatorname{vol}(\cN)=48\cdot\frac{44^{3/2}\zeta_K(2)}{64\pi^4}=\frac{3\cdot44^{3/2}}{4\pi^4}\zeta_K(2).
+\end{equation}
+The census identification $\cN=s781(-1,2)$, up to orientation, is \cite[Section~4, Table~6]{CLLM}.
+
+\emph{The triangulation and its holonomy.} Set $\hat c=1/(1-c)$ and choose $r$ with $r(1-r)=(1-c)^2$. Appendix~\ref{app:triangulation} gives a developed signed triangulation of $\cN$ with shape parameters
+\begin{equation}\label{eq:shapes}
+(\hat c,\ r,\ 1-r,\ b,\ b,\ c).
+\end{equation}
+To justify the volume calculation we identify its holonomy with the discrete faithful representation of $\pi_1(\cN)$. Work in $L=K(r)$, where
+\begin{equation}\label{eq:P6}
+P_6(r)=16r^6-48r^5+48r^4-16r^3-4r^2+4r+1=0,\qquad c=4r^4-8r^3+6r^2-2r,\qquad t=(1-2c)^{-1}.
+\end{equation}
+The two generators of the filled presentation are represented projectively by
+\begin{equation}\label{eq:AB}
+A=\begin{pmatrix}0&1\\-1/c&2\end{pmatrix},\qquad B=\begin{pmatrix}p_1(r)/53&p_2(r)/53\\p_3(r)/53&1\end{pmatrix},
+\end{equation}
+where
+\begin{align*}
+p_1(r)&=432r^5-1552r^4+1988r^3-1084r^2+130r+82,\\
+p_2(r)&=-240r^5+768r^4-916r^3+508r^2-84r-22,\\
+p_3(r)&=64r^5-544r^4+1064r^3-828r^2+192r+20.
+\end{align*}
+For an invertible $2\times2$ matrix $X$ write $X^{[2]}=X^2/\det X$; this matrix has determinant one and depends only on the projective class of $X$. Put $\Phi_1=A^3B^2$ and $\Phi_2=AB^{-1}ABAB$. Reduction modulo $P_6$ gives
+\begin{equation}\label{eq:traces}
+\tr\Phi_1^{[2]}=\tr\Phi_2^{[2]}=2t^2-2t-2,\qquad\tr\bigl(\Phi_1^{[2]}\Phi_2^{[2]}\bigr)=-2t^2+4t,
+\end{equation}
+which is the trace triple of $X_5$ in \cite[Table~1]{JonesReid}. For determinant-one matrices with trace triple $(x,y,z)$ the trace of the commutator is $x^2+y^2+z^2-xyz-2$; here it differs from $2$ by $-16t^2+24t+8\ne0$, so the pair is irreducible and is determined up to conjugation by its trace triple. Moreover $\tr\Phi_i^{[2]}+2=2t(t-1)\ne0$, and the Cayley--Hamilton identity recovers the projective class of $X$ from $X^{[2]}$ as $X^{[2]}+I$ when $\tr X\ne0$; Jones and Reid use the same square roots \cite[p.~2176]{JonesReid}. Therefore $\langle\Phi_1,\Phi_2\rangle$ is the arithmetic group of $\cN$, up to conjugation.
+
+In $\mathrm{PGL}_2(L)$ the identities
+\begin{equation}\label{eq:ABwords}
+A=\Phi_1\Phi_2^{-1}\Phi_1\Phi_2^{-1}\Phi_1^{-1},\qquad B=\Phi_2^{-1}\Phi_1^{-1}\Phi_2\Phi_1^{-1}\Phi_2^{-1}\Phi_1^{-1}
+\end{equation}
+show $\langle A,B\rangle=\langle\Phi_1,\Phi_2\rangle$. The filled relators (Appendix~\ref{app:triangulation}) hold for \eqref{eq:AB}, so we have a surjection from $\pi_1(\cN)$ onto a group isomorphic to $\pi_1(\cN)$. Finitely generated linear groups are residually finite, and finitely generated residually finite groups are Hopfian (every surjective endomorphism is injective); so this surjection is an isomorphism.
+
+\emph{The volume.} The Dehn-filling theorem of Neumann and Yang \cite[Theorem~8.5]{NeumannYang} identifies the signed dilogarithm sum of \eqref{eq:shapes} with the volume of $\cN$, up to orientation. Since $D(r)+D(1-r)=0$ and $D(\hat c)=D(c)$, the sum is $2D(b)+2D(c)=D(2\gamma)=D(\beta)=V$ by Proposition~\ref{prop:beta2gamma}. The real root of \eqref{eq:K} lies between $1$ and $2$, so the complex roots have negative real part; hence $t$ lies in the upper half-plane and $t^2$ in the lower, and $V=4D(t)-D(t^2)>0$. With \eqref{eq:vol} this gives the formula for $\zeta_K(2)$.
+
+\emph{The value at $-1$.} Let $\Gamma$ be Euler's gamma function. The functional equation $\Lambda_K(s)=\Lambda_K(1-s)$ of
+\[
+\Lambda_K(s)=44^{s/2}\pi^{-s/2}\Gamma(s/2)(2\pi)^{-s}\Gamma(s)\zeta_K(s)
+\]
+gives $\zeta_K'(-1)=44^{3/2}\zeta_K(2)/(16\pi^5)$, and hence $\zeta_K'(-1)=V/(12\pi)$.
+\end{proof}
+
+\begin{remark}
+For the pre-Bloch sum $\Xi$ of the shapes \eqref{eq:shapes}, the identities \eqref{eq:std} give exactly $\Xi=\beta+\psi_L(1-c)$, so $2\Xi=2\beta$. The calculation thus records the possible $2$-torsion discrepancy over the shape field $L$. Its image in $\cP(\C)$ vanishes, since every nonzero complex number is a square and $\psi_\C$ kills squares.
+\end{remark}
+
+%======================================================================
+\section{Specialization and the small primes}\label{sec:special}
+%======================================================================
+
+By Lemma~\ref{lem:torsion} and Proposition~\ref{prop:regulator}, the index
+\begin{equation}\label{eq:m}
+m=\bigl[\BS(K)_\tf:\Z\bar\beta\bigr]
+\end{equation}
+is a well-defined positive integer. We first exclude five possible prime divisors.
+
+For a finite field $\kappa$ with at least four elements, let $Q\cP(\kappa)$ be the quotient of $\cP(\kappa)$ by all $[z]+[z^{-1}]$ and $[z]+[1-z]$. If $v$ is a discrete valuation of a field $F$ with residue field $\kappa$, there is an integral specialization map
+\begin{equation}\label{eq:special}
+\cP(F)\to Q\cP(\kappa),\qquad[x]\mapsto\begin{cases}[\bar x],&v(x)=0\text{ and }\bar x\notin\{0,1\},\\0,&\text{otherwise}.\end{cases}
+\end{equation}
+This follows from \cite[Theorem~4.9]{Hutchinson} by taking coinvariants for the multiplicative group and then killing $C_\kappa$ (before this last quotient, the values on non-units are $\pm C_\kappa$). In particular \eqref{eq:special} does not require inverting $2$.
+
+A function $w:\F_q\to\Z/N\Z$ with
+\begin{equation}\label{eq:weights}
+\begin{gathered}
+w(0)=w(1)=0,\qquad w(x)+w(x^{-1})=0,\qquad w(x)+w(1-x)=0,\\
+w(x)-w(y)+w(y/x)-w\Bigl(\frac{1-x^{-1}}{1-y^{-1}}\Bigr)+w\Bigl(\frac{1-x}{1-y}\Bigr)=0
+\end{gathered}
+\end{equation}
+(the last two for $x,y\in\F_q\setminus\{0,1\}$, $x\ne y$) defines a homomorphism $Q\cP(\F_q)\to\Z/N\Z$. Composing with \eqref{eq:special} gives a character $h:\cP(K)\to\Z/N\Z$, with $h(\beta)=4w(\bar t)-w(\bar t^2)$.
+
+\begin{proposition}\label{prop:smallprimes}
+$\gcd(m,2310)=1$; that is, none of $2,3,5,7,11$ divides $m$.
+\end{proposition}
+
+\begin{proof}
+\emph{The prime $2$.} For the prime of $K$ above $7$ with $t\equiv3$, the weights
+\begin{equation}\label{eq:w7}
+(w(0),\dots,w(6))=(0,0,2,1,2,3,2)\pmod4
+\end{equation}
+satisfy \eqref{eq:weights} and give $h:\cP(K)\to\Z/4\Z$ with $h(\beta)=4w(3)-w(2)=2$. With $\epsilon$ the character of the proof of Proposition~\ref{prop:beta2gamma}, for every symbol
+\begin{equation}\label{eq:parity}
+h([x])\bmod2=\epsilon(x)\epsilon(1-x).
+\end{equation}
+For units whose residue is neither $0$ nor $1$ this is a check on the table \eqref{eq:w7}; if $v(x)>0$ then $\epsilon(1-x)=0$; if $v(x)<0$ then $\epsilon(1-x)=1+\epsilon(x)$; and if $x$ reduces to $1$ then $\epsilon(x)=0$. The right side of \eqref{eq:parity} factors through $\delta_S$, so $h$ is even on $\BS(K)$. Since also $h(C_K)=0$, dividing by two gives a homomorphism $\BS(K)_\tf\to\Z/2\Z$ with $\bar\beta\mapsto1$. Hence $2\nmid m$.
+
+\emph{The odd primes.} The weights in Appendix~\ref{app:weights} give the following characters; each chosen residue of $t$ is a simple root of \eqref{eq:K} modulo $q$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+prime $\ell$ & residue field $\F_q$ & $\bar t$ & $h(\beta)\in\F_\ell$\\
+\midrule
+3 & $\F_{17}$ & 14 & 1\\
+5 & $\F_{19}$ & 13 & 3\\
+7 & $\F_{13}$ & 7 & 2\\
+11 & $\F_{43}$ & 4 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+All these characters kill $C_K$, hence all torsion of $\BS(K)$, and their values on $\beta$ are nonzero; so $\ell\nmid m$ for $\ell=3,5,7,11$.
+\end{proof}
+
+%======================================================================
+\section{The regulator index and Galois descent}\label{sec:descent}
+%======================================================================
+
+\subsection{The comparison map}\label{sec:index}
+For a number field $F$ let $R_2(F)$ be the covolume of the Beilinson regulator of $\Lambda(F)=K_3(\cO_F)_\tf$, measured with respect to $\Z(1)=2\pi i\Z$ at each complex place, with $R_2(F)=1$ if $r_2(F)=0$; we use the normalization of \cite[Theorem~2.1]{BdJGRY}. The ``modified Bloch group'' of \cite{BdJGRY} is $\BS(K)/\langle C_K\rangle$, and their Theorems~3.4, 3.23 and~3.25 give an integral map
+\[
+\Psi:\BS(K)/\langle C_K\rangle\to\Lambda(K),\qquad\operatorname{reg}(\Psi(\bar\beta))=iV,
+\]
+after fixing a universal sign. (The free lattices in $K_3(K)_\ind$ and $K_3(\cO_K)$ agree by localization, since the Milnor contribution is torsion.) Both groups have rank one and the regulator is nonzero, so $\Psi$ is injective. Put
+\[
+j=[\Lambda(K):\operatorname{im}\Psi],\qquad n=[\Lambda(K):\Z\Psi(\bar\beta)].
+\]
+Then
+\begin{equation}\label{eq:n}
+n=mj,\qquad nR_2(K)=\frac V{2\pi},\qquad n=\frac{6\zeta_K'(-1)}{R_2(K)}\in\Z_{>0}.
+\end{equation}
+No surjectivity of $\Psi$ is assumed here.
+
+We also use $K_2(\cO_K)\cong\Z/2\Z$, computed by Belabas and Gangl \cite[Section~7.2]{BelabasGangl}. The row of their table for discriminant $-44$ and signature $(1,1)$ contains a misprinted polynomial: its constant term should be $2$ rather than $1$. Indeed $g(X)=X^3+2X^2+2X+2$ has discriminant $-44$ and $t^3g(-1-1/t)=t^3-t^2-t-1$. By Lemma~\ref{lem:ray} below, $K$ is the only cubic field of discriminant $-44$, so the table row refers to $K$.
+
+\subsection{The local defect}
+For a number field $F$ and an odd prime $p$ define
+\begin{equation}\label{eq:defect}
+d_p(F)=v_p\Bigl(\frac{|\zeta_F^*(-1)|}{R_2(F)}\cdot\frac{\#K_3(\cO_F)_\tors}{\#K_2(\cO_F)}\Bigr),
+\end{equation}
+where $\zeta_F^*(-1)$ is the leading Taylor coefficient at $-1$ and $v_p$ is the $p$-adic valuation; Borel's rationality theorem makes this meaningful. The odd part of the Lichtenbaum conjecture is the statement $d_p(F)=0$ for odd $p$; we use it in the equivalent determinant formulation through the proven Quillen--Lichtenbaum comparison (see \cite[Section~2]{BdJGRY}).
+
+Let $M$ be the Galois closure of $K$ and $E=\Q(\sqrt{-11})$, so $\Gal(M/\Q)\cong S_3$ and $\Gal(M/E)\cong C_3$, where $C_d$ is the cyclic group of order $d$. For an integral ideal $\mathfrak m$ of $E$ write $\Cl_E(\mathfrak m)$ for the ray class group and $E(\mathfrak m)$ for the ray class field modulo $\mathfrak m$; $\Cl(F)$ is the class group and $\Nm$ the absolute norm.
+
+\begin{lemma}\label{lem:ray}
+$M=E((2))$, the ray class field of $E$ modulo $2$. For either nontrivial character $\chi$ of $\Gal(M/E)$, with Artin (equivalently Hecke) $L$-function $L_E(s,\chi)$,
+\begin{equation}\label{eq:ArtinL}
+\zeta_K(s)=\zeta_\Q(s)L_E(s,\chi),\qquad L_E'(-1,\chi)=-\frac V\pi .
+\end{equation}
+In particular $K$ is the only cubic field of discriminant $-44$.
+\end{lemma}
+
+\begin{proof}
+The ray-class description is also in \cite[Section~2]{EvinkHelminck}; we include the argument to fix conventions. Let $\mathfrak f_\chi$ be the conductor of $\chi$. The standard representation of $S_3$ is induced from $\chi$, so the conductor--discriminant and induction formulas give $44=11\Nm(\mathfrak f_\chi)$, i.e.\ $\Nm(\mathfrak f_\chi)=4$. The polynomial $X^2-X+3$ of $(1+\sqrt{-11})/2$ is irreducible modulo $2$, so $2$ is inert in $E$ and $\mathfrak f_\chi=(2)$. The Minkowski bound $(2/\pi)\sqrt{11}<3$ and the absence of ideals of norm $2$ show that $E$ has class number one. Since $\pm1\equiv1\pmod2$, the ray class sequence gives $\Cl_E((2))\cong\F_4^\times\cong C_3$. This proves $M=E((2))$, and also the uniqueness: every cubic field of discriminant $-44$ has the same Galois closure, and the subgroups of order two of $S_3$ are conjugate. Artin formalism gives the factorization; differentiate at $-1$ and use $\zeta_\Q(-1)=-1/12$ and Proposition~\ref{prop:regulator}.
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+For every odd prime $p$,
+\begin{equation}\label{eq:descent}
+d_p(M)=2d_p(K),\qquad v_p(n)=d_p(K).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\sigma=(123)$, $\tau=(12)$ in $S_3$, $G_3=\langle\sigma\rangle$, $G_2=\langle\tau\rangle$, and $R=\Z[1/6]$; plain copies of $R$ carry the trivial action. We claim that there is an isomorphism of $R[S_3]$-modules
+\begin{equation}\label{eq:perm}
+R[S_3]\oplus R^2\cong R[S_3/G_3]\oplus R[S_3/G_2]^2 .
+\end{equation}
+Let $U=R^2$ with basis $e_1,e_2$ and action
+\[
+\rho(\sigma)=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad\rho(\tau)=\begin{pmatrix}-1&1\\0&1\end{pmatrix}\qquad(\sigma^3=\tau^2=1,\ \tau\sigma\tau=\sigma^{-1}),
+\]
+and let $R_{\rm sgn}$ be the sign representation. The map $g\mapsto(1,\operatorname{sgn}g,\rho(g)e_1,\rho(g)e_2)$ from $R[S_3]$ to $R\oplus R_{\rm sgn}\oplus U^2$ has determinant $-54$ on the basis $1,\sigma,\sigma^2,\tau,\sigma\tau,\sigma^2\tau$. Sum and difference split $R[S_3/G_3]\cong R\oplus R_{\rm sgn}$ with determinant $-2$. For $R[S_3/G_2]=R^3$, the map $x\mapsto(s,3x-s(1,1,1))$, $s=x_1+x_2+x_3$, splits off $R\oplus U$ with determinant $9$, identifying the sum-zero submodule with $U$ via the basis $(1,-1,0),(0,1,-1)$. All three determinants are units in $R$, which proves \eqref{eq:perm}: both sides are $R^3\oplus R_{\rm sgn}\oplus U^2$.
+
+For $p>3$ this isomorphism preserves the $\Z_p$-lattices of the realizations. For $p=3$ we use the corresponding rational isomorphism of Artin motives and the independence of the scalar Tamagawa defect from the choice of lattice: transport one realization lattice across the rational isomorphism; it is commensurable with the other; after replacing both by their intersection, the difference is measured by finite Galois modules, and the Euler-characteristic formula with compact support identifies their determinant lattices under the canonical rational trivialization. This is \cite[Section~3.4, Lemma~5]{BurnsFlach}, applied with coefficient order $\Z$; it does not require an integral $\Z_3[S_3]$-isomorphism.
+
+Local Tamagawa defects are additive under direct sums, and the regulator comparisons are functorial. Since the fixed fields of $S_3$, $G_3$, $G_2$ and the trivial group are $\Q$, $E$, $K$ and $M$, we get for every odd $p$
+\[
+d_p(M)+2d_p(\Q)=d_p(E)+2d_p(K).
+\]
+This use of functoriality does not depend on the conjectural vanishing of any defect \cite[Theorem~4.1 and Proposition~4.1]{BurnsFlach}. The formulas for $E$ and $\Q$ are known because these fields are abelian over $\Q$ \cite[Section~2]{BdJGRY}, so $d_p(\Q)=d_p(E)=0$, proving the first assertion.
+
+For the second, Suslin's exact sequence and Lemma~\ref{lem:torsion} show that $K_3(K)_{\ind,\tors}$ has order $24$: the kernel term has order $4$ and the Bloch torsion order $6$. The Milnor contribution is $2$-primary, so the odd part of $\#K_3(\cO_K)_\tors$ is exactly $3$. Now $K_2(\cO_K)\cong\Z/2$, \eqref{eq:n} and \eqref{eq:defect} give $v_p(n)=d_p(K)$.
+\end{proof}
+
+%======================================================================
+\section{The primes \texorpdfstring{$p\ge13$}{p >= 13}}\label{sec:largep}
+%======================================================================
+
+\begin{proposition}\label{prop:largep}
+For every prime $p\ge13$, $d_p(M)=0$.
+\end{proposition}
+
+\begin{proof}
+\emph{An auxiliary ray class field.} Let $\mathfrak q=(\sqrt{-11})\subset\cO_E$, $\mathfrak f=(2)\mathfrak q$ and $E_{\mathfrak f}=E(\mathfrak f)$. There is an algebraic Hecke character of type $(1,0)$ and conductor $\mathfrak q$, given on ideals prime to $\mathfrak q$ by
+\begin{equation}\label{eq:hecke}
+\varphi((\alpha))=\alpha\Bigl(\frac{\alpha\bmod\mathfrak q}{11}\Bigr),
+\end{equation}
+where the symbol is the quadratic character of $\F_{11}^\times$. Every ideal is principal, and \eqref{eq:hecke} does not depend on the generator because $(-1\,|\,11)=-1$. It satisfies $\varphi\bar\varphi=\Nm_{E/\Q}$ and has conductor $\mathfrak q$ (the conductor divides $\mathfrak q$ and cannot be trivial because of the unit $-1$). The modulus $\mathfrak f$ is divisible by this conductor, and only the unit $1$ is congruent to $1$ modulo $\mathfrak f$; these are the auxiliary conditions of \cite[Sections~2.2 and~3]{JL}. The ray class sequence gives
+\[
+\Gal(E_{\mathfrak f}/E)\cong(\F_4^\times\times\F_{11}^\times)/\langle(-1,-1)\rangle,\qquad[E_{\mathfrak f}:E]=15,\qquad[E_{\mathfrak f}:M]=5 .
+\]
+
+\emph{The Iwasawa algebra.} Fix $p\ge13$ and let $\cG=\Gal(E(\mathfrak fp^\infty)/E)$. Since $\Cl(E)=0$, passing to the limit of ray class sequences gives
+\begin{equation}\label{eq:Gp}
+\cG\cong\bigl((\cO_E/\mathfrak f)^\times\times(\cO_E\otimes\Z_p)^\times\bigr)/\{\pm1\}.
+\end{equation}
+The principal local units are isomorphic to $\Z_p^2$ by the $p$-adic logarithm, and their Teichm\"uller complements have order $p^2-1$ if $p$ is inert in $E$ and $(p-1)^2$ if $p$ splits. Hence $\cG=\Delta\times\Gamma_p$ with $\Gamma_p\cong\Z_p^2$ and
+\begin{equation}\label{eq:Delta}
+|\Delta|=\begin{cases}15(p^2-1),&p\text{ inert in }E,\\15(p-1)^2,&p\text{ split in }E,\end{cases}\qquad p\nmid|\Delta|.
+\end{equation}
+Let $\Omega=\Z_p[[\cG]]=\varprojlim_U\Z_p[\cG/U]$ over open subgroups $U$. Choose the ring of integers $\cO$ of a finite unramified extension of $\Q_p$ containing the values of all characters of $\Delta$, and let $\hat\Delta$ be the character group. The idempotents $e_{\chi^{-1}}=|\Delta|^{-1}\sum_{\delta\in\Delta}\chi(\delta)\delta$ are integral because $p\nmid|\Delta|$, and
+\begin{equation}\label{eq:split}
+\Omega_\cO:=\cO\otimes_{\Z_p}\Omega\cong\prod_{\chi\in\hat\Delta}\cO[[\Gamma_p]].
+\end{equation}
+So $\Omega_\cO$ is a product of regular (hence normal) local rings. The character components of Iwasawa cohomology are the complexes with coefficients $\cO(\chi)(1)$ over $\Gamma_p$, as in \cite[Section~5.4]{JLK}; here $\cO(\chi)$ is the rank-one module with action through $\chi$, $\Z_p(1)=\varprojlim_n\mu_{p^n}$ (with $\mu_{p^n}$ the $p^n$-th roots of unity and $p$-th power transition maps), and $(j)$ denotes the $j$-th tensor power twist.
+
+\emph{From the characterwise to the equivariant main conjecture.} Let
+\[
+C^\bullet=R\Gamma(\cO_E[1/(\mathfrak fp)],\Omega(1)),
+\]
+the continuous \'etale cohomology complex, with the coefficient conventions of \cite[Sections~4.1--4.2]{JLK}: the Galois action uses $\cG\subset\Omega^\times$, the left Iwasawa-module action uses inversion, and $(1)$ adds the cyclotomic action. Let $z_{\mathfrak f}$ be the element $\zeta(\mathfrak f)$ of \cite[Section~5.3]{JLK}, their normalized inverse limit of elliptic units. Let $J_\Omega$ be the kernel of the map $\Omega\to\Z_p$ induced by the cyclotomic character. The quotient $\Omega/J_\Omega\cong\Z_p$ is supported in codimension two, so
+\begin{equation}\label{eq:codim2}
+(J_\Omega)_\mathfrak P=\Omega_\mathfrak P\quad\text{for every height-one prime }\mathfrak P,
+\end{equation}
+and likewise for the characterwise ideals. Theorem~5.2 and Corollary~5.3 of \cite{JLK} give the characterwise main conjecture at every prime $p$, with the appropriate Euler factors; the conductor of each character of $\Delta$ divides $\mathfrak fp$, so Corollary~5.3 applies with this modulus (multiplying the modulus by $p$ changes neither the tower nor the scheme in $C^\bullet$). The projection compatibility \cite[Lemma~3.7]{JLK} and the distribution relation for elliptic units identify the projection of $z_{\mathfrak f}$ with the characterwise element; this is the calculation of \cite[Lemma~7.7]{JLK}, and it holds integrally in \eqref{eq:split} because the averaging denominator is $|\Delta|$, a $p$-adic unit. More precisely, the kernel of $\Gal(E(\mathfrak fp^{r+1})/E)\to\Gamma_p/p^r\Gamma_p$ is $\Delta$, so the finite-level corestrictions introduce no $p$-power denominator, and this persists in the inverse limit.
+
+At every height-one prime of $\Omega_\cO$, the characterwise theorem, \eqref{eq:split} and \eqref{eq:codim2} therefore give the determinant equality for the canonical element of $C^\bullet[1]$ (the cohomological shift); here the determinant of a perfect complex is the alternating tensor product of the top exterior powers of a finite projective resolution. Two invertible fractional ideals of a normal ring that agree at every height-one prime are equal, so the equality holds over $\Omega_\cO$, and it descends to $\Omega$ by faithful flatness. This proves the equivariant Iwasawa main conjecture with its elliptic-unit generator. The primes containing $p$ are included, and no vanishing of a $\mu$-invariant is needed; \cite[Section~5.4]{JLK} records this absence of a restriction on $p$ when $p\nmid|\Delta|$.
+
+\emph{Descent.} By \cite[Remark~4.2(ii)]{JL} this is the Iwasawa identity used there, and \cite[Theorem~4.3]{JL} shows that this main conjecture implies the local equivariant Tamagawa number formula for $E_{\mathfrak f}/E$ at the twist $-1$, for every prime $p\ne2$. (The split hypothesis in the main theorem of \cite{JL} enters only through the source of the main conjecture.) Projection to $\Gal(M/E)$ gives the formula for $M/E$; the projection is integral because $[E_{\mathfrak f}:M]=5$ is a $p$-adic unit (equivalently, one uses the quotient functoriality of \cite[Section~2.2]{JL}). Forgetting coefficients gives $d_p(M)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $p\ge13$, Proposition~\ref{prop:largep} and Lemma~\ref{lem:descent} give $v_p(n)=0$, and $m\mid n$ by \eqref{eq:n}. Proposition~\ref{prop:smallprimes} excludes $2,3,5,7,11$. So $m=1$. Lemma~\ref{lem:torsion} then gives \eqref{eq:main}, the element $\beta$ of infinite order splitting off the free part. The statement $D(\BS(K))=V\Z$ follows from \eqref{eq:main} (as $D$ kills torsion), and the zeta values are Proposition~\ref{prop:regulator}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:wedge}]
+The kernel of $T(K)\to\bigwedge^2K^\times$ is generated by the elements $x\odot x$ and is killed by $2$, so $2\Bw(K)\subseteq\BS(K)$. For $\alpha\in\Bw(K)$, Theorem~\ref{thm:main} gives $D(2\alpha)\in V\Z$, so $D(\alpha)\in(V/2)\Z$; and Proposition~\ref{prop:beta2gamma} gives $\gamma\in\Bw(K)$ with $D(\gamma)=V/2$. If $D(\alpha)=0$, then $2\alpha\in\BS(K)$ has zero regulator and is torsion by \eqref{eq:main}, so $\alpha$ is torsion. Hence $D$ identifies $\Bw(K)_\tf$ with $(V/2)\Z$, generated by $\bar\gamma$, and $\BS(K)_\tf=\Z\bar\beta=\Z\,2\bar\gamma$ has index $2$.
+\end{proof}
+
+%======================================================================
+\section{The comparison with \texorpdfstring{$K_3(\cO_K)$}{K3(OK)}}\label{sec:comparison}
+%======================================================================
+
+We now show that the index $j$ of \eqref{eq:n}, which equals $n$ since $m=1$, is $1$.
+
+\subsection{The remaining odd primes}
+
+\begin{proposition}\label{prop:oddp}
+For every odd prime $p$, $d_p(M)=d_p(K)=0$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:largep} and Lemma~\ref{lem:descent} only $p=3,5,7,11$ remain.
+
+\emph{$p=5$.} The polynomial $X^2-X+3$ has discriminant $-11\equiv4\pmod5$, so $5$ splits in $E$, and the main theorem of \cite{JL} (split primes $p\nmid6$) gives the local equivariant formula for $M/E$. Forgetting coefficients gives $d_5(M)=0$.
+
+\emph{$p=7$.} The proof of Proposition~\ref{prop:largep} applies unchanged: $7$ is inert in $E$, the torsion subgroup of the tower has order $15(7^2-1)=720$, prime to $7$, and $[E_{\mathfrak f}:M]=5$ is prime to $7$.
+
+\emph{$p=11$.} Keep $\mathfrak q=(\sqrt{-11})$ and $\mathfrak f=(2)\mathfrak q$. Now $\cG=\Gal(E(\mathfrak f11^\infty)/E)\cong\F_4^\times\times\cO_{E_\mathfrak q}^\times/\{\pm1\}$, where $E_\mathfrak q$ is the completion at $\mathfrak q$. Its unit group is the product of the Teichm\"uller group of order $10$ and $U_1=1+\mathfrak q\cO_{E_\mathfrak q}$; since the ramification index $2$ is less than $11-1$, the logarithm identifies $U_1$ with $\mathfrak q\cO_{E_\mathfrak q}\cong\Z_{11}^2$. So $\cG=\Delta\times\Gamma_{11}$ with $|\Delta|=15$ and $\Gamma_{11}\cong\Z_{11}^2$, and the integral decomposition \eqref{eq:split} is available. At finite level use $E(\mathfrak f11^r)$: since $\mathfrak q^{2r+1}=11^r\mathfrak q$ up to a unit, the map to $\Gamma_{11}/11^r\Gamma_{11}$ has kernel $\Delta$. Theorem~5.2 of \cite{JLK} and Theorem~4.3 of \cite{JL} allow ramified odd primes, so the same determinant argument and projection to $M$ give $d_{11}(M)=0$.
+
+\emph{$p=3$.} Here $3$ splits in $E$ ($X^2-X+3\equiv X(X-1)\bmod3$), but $3$ divides $|\Delta|$, so the character decomposition is not available. Instead we use Theorem~1.2 of Oukhaba and Vigui\'e \cite{OV}: for a prime $\mathfrak p$ of $E$ above $3$, let $E^\infty_\mathfrak p/E$ be the $\Z_3$-extension unramified outside $\mathfrak p$; then for every finite abelian extension $E'/E$, the Galois group of the maximal abelian pro-$3$ extension of $E'E^\infty_\mathfrak p$ unramified outside $\mathfrak p$ has vanishing $\mu$-invariant, i.e.\ is finitely generated over $\Z_3$. Apply this to the finite abelian field denoted $L$ in \cite[Section~5.5]{JLK}. The proofs of \cite[Corollary~5.10 and Lemma~5.11]{JLK} then apply at $3$: the inverse limit of class groups is a quotient of this finitely generated $\Z_3$-module, and the local terms are also finitely generated over $\Z_3$. Nakayama's lemma gives finite generation of the two-variable $H^2$ over the Iwasawa algebra of the other one-variable direction, so its localization at each height-one prime containing $3$ vanishes. This proves \cite[Conjecture~5.5]{JLK} in this case, and \cite[Theorem~5.7]{JLK} gives the equivariant main conjecture over $\Z_3[[\cG]]$ without character idempotents at $3$. Then \cite[Theorem~4.3]{JL} gives the local formula for $E_{\mathfrak f}/E$ at $3$, and projection along $\Gal(E_{\mathfrak f}/M)$, of order $5$, gives it for $M/E$; hence $d_3(M)=0$.
+
+In all four cases Lemma~\ref{lem:descent} (including its lattice-independence argument at $3$) gives $d_p(K)=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:j2power}
+The index $j$ is $2^{a}$ for some integer $a\ge0$, and $K_3(\cO_K)\cong\Z\oplus\Z/48\Z$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, $m=1$ and $j=n$. Proposition~\ref{prop:oddp} and Lemma~\ref{lem:descent} give $v_p(j)=0$ for every odd $p$, so $j=2^a$; and \eqref{eq:n} gives $R_2(K)=V/(2^{a+1}\pi)$.
+
+For the torsion: $K_3(K)_{\ind,\tors}$ has order $24$ (proof of Lemma~\ref{lem:descent}), and $K_3^M(K)$ has order $2^{r_1(K)}=2$, so $K_3(K)_\tors$ has order at most $48$. The natural map $K_3(\cO_K)\to K_3(K)$ is an isomorphism, and $K_3(\Z)\cong\Z/48\Z$ \cite[Introduction, p.~256]{Levine}. Restriction followed by transfer along $\Z\subset\cO_K$ is multiplication by $[K:\Q]=3$, so restriction is injective on the cyclic subgroup of order $16$ of $K_3(\Z)$. With odd torsion of order $3$, the bound $48$ is attained and the torsion is cyclic. Borel's rank theorem finishes the proof.
+\end{proof}
+
+\subsection{Detecting parity by square classes}
+For $u\in K^\times$ write $\bar u$ for its class in $K^\times/K^{\times2}$. Let
+\[
+c_2:K_3(\cO_K)\to K^\times/K^{\times2}
+\]
+be the reduction modulo $2$ of the $2$-adic Chern class $c_{2,1}$, using $\Z/2(2)\cong\mu_2=\{\pm1\}$ and Kummer theory; here $\Z/2(2)=\Z_2(2)/2$. (This is unrelated to the specialization characters of Section~\ref{sec:special}.)
+
+\begin{proposition}\label{prop:chern}
+$c_2(K_3(\cO_K))=\langle\bar2,\bar t\rangle$ and $c_2(K_3(\cO_K)_\tors)=\langle\bar2\rangle$. Consequently $c_2$ induces an isomorphism
+\begin{equation}\label{eq:kappa}
+\Lambda(K)/2\Lambda(K)\xrightarrow{\ \sim\ }\langle\bar2,\bar t\rangle/\langle\bar2\rangle .
+\end{equation}
+Let $\mathfrak r=(7,t-3)$. Choosing a unit at $\mathfrak r$ representing each square class in \eqref{eq:kappa}, its quadratic residue character at $\mathfrak r$ defines an isomorphism $\rho_\mathfrak r:\Lambda(K)/2\Lambda(K)\to\F_2$, and
+\begin{equation}\label{eq:aiszero}
+a=0\iff\rho_\mathfrak r\bigl(\Psi(\bar\beta)\bmod2\Lambda(K)\bigr)=1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\Sigma_2$ be the set of primes above $2$. The Minkowski bound $8\sqrt{44}/(9\pi)<2$ gives $\Cl(K)=0$; since $t$ is a unit, $\Nm(t-1)=2$ and $2=t^2(t-1)^3$, there is exactly one prime above $2$. By Dirichlet's $S$-unit theorem, $\dim_{\F_2}\cO_K[1/2]^\times/\cO_K[1/2]^{\times2}=3$, with basis $\overline{-1},\bar2,\bar t$: the real embedding separates $-1$ from the positive elements $2,t$; the valuation of $2$ at the prime above $2$ is $3$ while that of $t$ is $0$; and $t$ is not a square because its residue at $\mathfrak r$ is $3$. With $\Cl(K)=0$, the square classes unramified outside $\Sigma_2$ and positive at the real place are exactly $\langle\bar2,\bar t\rangle$.
+
+Levine's Chern class isomorphism \cite[Theorem~4.5]{Levine} gives $H^1(K,\Z_2(2))\cong K_3(K)_\ind\otimes\Z_2\cong\Z_2\oplus\Z/8\Z$. The coefficient sequence for multiplication by $2$ embeds $H^1(K,\Z_2(2))/2$ into $H^1(K,\Z/2(2))$, with image of dimension two. The integral Chern class factors through $H^1(\cO_K[1/2],\Z_2(2))$ \cite[(2.2)]{BdJGRY}, so its reduction is unramified outside $\Sigma_2$; it is positive at the real place because $H^1(\R,\Z_2(2))=0$. So the image is contained in, and by dimension equal to, $\langle\bar2,\bar t\rangle$.
+
+For the torsion line: by Levine's theorem this torsion is the image under the connecting map of $H^0(K,\Q_2/\Z_2(2))\cong\Z/8\Z$. With $\chi_2$ the $2$-adic cyclotomic character, a generator represented by $1/8$ has connecting cocycle $\sigma\mapsto(\chi_2(\sigma)^2-1)/8$, whose reduction modulo $2$ is the quadratic character of $K(\sqrt2)/K$ (it vanishes on odd residues $\pm1$ and is $1$ on $\pm3$ modulo $8$): the Kummer class $\bar2$. Quotienting by this line gives \eqref{eq:kappa}. At $\mathfrak r$ the residues of $2$ and $t$ are $2$ (a square in $\F_7$) and $3$ (a non-square), so the residue character kills the torsion line and is nonzero on the quotient. Finally $\Psi(\bar\beta)$ is $\pm2^a$ times a generator of $\Lambda(K)$, which gives \eqref{eq:aiszero}.
+\end{proof}
+
+A representative of $\beta$ adapted to relative $K$-theory is obtained before passing to a tensor quotient. Put $v=t-1$ and $s=t^{-2}$, so $1-s=v^2$, and let $\eta=4[t]+[s]$. Then
+\begin{equation}\label{eq:eta}
+4(1-t)\otimes t+(1-s)\otimes s=4(-v)\otimes t+v^2\otimes t^{-2}=0\quad\text{in }K^\times\otimes K^\times,
+\end{equation}
+and $\eta=\beta$ in $\cP(K)$, because $[t^2]+[t^{-2}]=\psi_K(t^2)=2\psi_K(t)=0$.
+
+\subsection{Reduction of relative classes}
+For a regular noetherian ring $R$ let $X_R=\mathbb P^1_R\setminus\{1\}$ with coordinate $y$, and $D_R=\{0,\infty\}$. For $D_R\subset Y\subset X_R$ we write $K_i(Y;D_R)$ for the relative $K$-group, defined by the homotopy fibre of $K(Y)\to K(D_R)$. Homotopy invariance and the diagonal map $K_i(R)\to K_i(R)\oplus K_i(R)$ give $K_2(X_R;D_R)\cong K_3(R)$, with a universal choice of sign.
+
+Fix once and for all the universal relative symbol over $\Z[S,S^{-1}]$ constructed in \cite[proof of Theorem~4.1, pp.~1522--1523]{BdJG}. Its pullback along $S\mapsto x$, denoted $q_x$, lies in $K_2(X_R\setminus\{x\};D_R)$ when $x$ and $1-x$ are units; over a field its residue at $x$ is $(1-x)^{-1}$. For a rational function $\lambda$ that is a unit on $Y$ with $\lambda(0)=\lambda(\infty)=1$, write $[\lambda]\in K_1(Y;D_R)$ for the corresponding relative unit, and $[\lambda]\cup u$ for its product with the class of $u\in R^\times$ in $K_1(R)$. Over a field, the residue of $[\lambda]\cup u$ at $x$ is $u^{-\operatorname{ord}_x\lambda}$; this agrees with \cite{BdJG}. For each such $x$ put $\lambda_x(y)=(y-x)/(y-1)$.
+
+\begin{lemma}\label{lem:reduction}
+Let $R$ be a discrete valuation ring with fraction field $F$ and residue field $\kappa$, and $Y_R$ an open subscheme of $X_R$ containing $D_R$. If $a\in K_2(Y_R;D_R)$ and $b\in K_3(R)$ have equal images in $K_2(Y_F;D_F)$, then their reductions have equal images in $K_2(Y_\kappa;D_\kappa)$.
+\end{lemma}
+
+\begin{proof}
+Write $i_Y:Y_\kappa\hookrightarrow Y_R$ and $i_D:D_\kappa\hookrightarrow D_R$ for the inclusions of the closed fibres. Their square with the endpoint inclusions is Tor-independent, since $Y_R$ and $D_R$ are flat over $R$; localization and d\'evissage therefore give a localization sequence for the relative groups. So the difference between $a$ and the restriction of $b$ is $i_*z$ for some $z\in K_2(Y_\kappa;D_\kappa)$, where $i_*$ is the induced push-forward. Multiplication by a uniformizer gives the two-term Koszul resolution for both $i_Y$ and $i_D$; after pullback to the closed fibre the differential vanishes, and additivity identifies $i^*i_*$ with the difference of two identity maps. The same resolution is used on $Y_R$ and $D_R$, so the additivity homotopies commute with restriction to the endpoints and induce zero on the homotopy fibre. This is the self-intersection formula \cite[Theorem~2.1]{VezzosiVistoli} for a trivial conormal line. Thus $i^*i_*z=0$.
+\end{proof}
+
+This lemma allows two removed sections to meet in the closed fibre: it reduces classes defined over $R$, rather than choosing a specialization on the whole generic-fibre group.
+
+\subsection{An auxiliary class over \texorpdfstring{$\Q(\sqrt{-7})$}{Q(sqrt(-7))}}
+To detect parity over $K$ we use a class of odd index over a field whose precise special-value formula is already known. Put
+\[
+H=\Q(w),\qquad w=\frac{1+\sqrt{-7}}2,\qquad w'=1-w,\qquad\theta=16[w]-[w^4],
+\]
+with $\operatorname{Im}w>0$. Then $ww'=2$ and $w^4+w'^4=1$, so $16(1-w)\otimes w-(1-w^4)\otimes w^4=0$ in $H^\times\otimes H^\times$. Define
+\[
+\lambda_H=\frac{\lambda_w^4}{\lambda_{w^4}},\qquad\alpha_H=16q_w-q_{w^4}-[\lambda_H]\cup w'^4 .
+\]
+Both endpoint values of $\lambda_H$ are $1$, and the residues of the cup product, $w'^{-16}$ at $w$ and $w'^4$ at $w^4$, cancel those of the first two terms. Hence $\alpha_H$ lifts to $\kappa_H\in K_3(H)=K_3(\cO_H)$, and by the construction of \cite{BdJG} its free class is the comparison image of $\theta$.
+
+\begin{lemma}\label{lem:aux}
+The free class of $\kappa_H$ has index $3$ in $\Lambda(H)$, and its reduction at $\mathfrak p_H=(\sqrt{-7})$ is nonzero in $K_3(\F_7)/2K_3(\F_7)$.
+\end{lemma}
+
+\begin{proof}
+The tame kernel has $\#K_2(\cO_H)=2$ \cite[Section~7.1]{BelabasGangl}, and the precise special-value formula for abelian fields \cite[Corollary~2.6 and Example~2.7]{BdJGRY} gives $R_2(H)=6|\zeta_H'(-1)|$. Let $\chi_{-7}$ be the quadratic Dirichlet character modulo $7$ ($1$ at $1,2,4$, $-1$ at $3,5,6$, $0$ at multiples of $7$). The functional equation gives $|\zeta_H'(-1)|=7^{3/2}\zeta_H(2)/(8\pi^3)$ and $\zeta_H(2)=(\pi^2/6)L(2,\chi_{-7})$. The regulator of $\kappa_H$ is $iD(\theta)$, so its free index is
+\begin{equation}\label{eq:JH}
+J_H=\frac{|D(\theta)|}{2\pi R_2(H)}=\frac{4|D(\theta)|}{7\sqrt7\,L(2,\chi_{-7})}.
+\end{equation}
+Appendix~\ref{app:bound} proves $D(\theta)>0$ and $2<J_H<4$ by rational bounds; as $J_H$ is an integer, $J_H=3$. (Numerically $J_H=3.0000000$.)
+
+For the parity, write $\bar u$ for the class of $u\in H^\times$ modulo squares. The Minkowski bound $2\sqrt7/\pi<2$ gives $\Cl(H)=0$, and $2=ww'$ splits; so the square classes of units of $\cO_H[1/2]$ have basis $\overline{-1},\bar w,\bar w'$. Levine's theorem gives $H^1(H,\Z_2(2))\cong\Z_2\oplus\Z/8\Z$, so the reduced integral Chern image has dimension two and lies in this space. For any such Chern class $\bar a$, its lift to coefficients $\Z/4(2)=\Z_2(2)/4$ forces $\bar a\cup\bar a=0$: this Galois module is constant, and the Bockstein for $0\to\Z/2\to\Z/4\to\Z/2\to0$ is the cup square in degree one. The Kummer identity $\bar a\cup\bar a=\bar a\cup\overline{-1}$ then says that $a$ is a norm from $H(i)$, $i^2=-1$. Among the unit square classes, this norm kernel is exactly $\langle\bar2,\overline{-w}\rangle$: indeed $2=1^2+1^2$ and $-w=1+(w-1)^2$, while $-1$ is not a sum of two squares in $\Q_2$, the completion of $H$ at either dyadic prime; and the two classes are independent, their valuations at $(w),(w')$ being $(1,1)$ and $(1,0)$ modulo $2$. So the Chern image is $\langle\bar2,\overline{-w}\rangle$. As in Proposition~\ref{prop:chern}, the torsion line is $\langle\bar2\rangle$ (the $2$-primary indecomposable torsion has order $8$, with connecting cocycle $(\chi_2^2-1)/8$). At $\mathfrak p_H$ the residues of $2$ and $-w$ are $2$ and $3$; the first is a square in $\F_7$, the second is not. Naturality of Chern classes and the Chern isomorphism $K_3(\F_7)/2K_3(\F_7)\cong H^1(\F_7,\Z/2(2))\cong\F_7^\times/\F_7^{\times2}$ (from \cite[Theorem~4.12]{Levine}, since $K_2(\F_7)=0$ and $K_3^M$ of a finite field vanishes) show that reduction at $\mathfrak p_H$ detects parity in $\Lambda(H)$. Since $J_H=3$ is odd, the reduction of $\kappa_H$ is nonzero.
+\end{proof}
+
+\subsection{The parity comparison}
+
+\begin{proposition}\label{prop:parity}
+$\rho_\mathfrak r\bigl(\Psi(\bar\beta)\bmod2\Lambda(K)\bigr)=1$.
+\end{proposition}
+
+\begin{proof}
+With $v,s,\eta$ as in \eqref{eq:eta}, put
+\[
+\lambda_K=\lambda_t^2\lambda_s,\qquad\alpha_K=4q_t+q_s-[\lambda_K]\cup v^2 .
+\]
+Since $t^2s=1$, $\lambda_K(0)=\lambda_K(\infty)=1$. The residues of the cup product are $v^{-4}$ at $t$ and $v^{-2}$ at $s$, so $\alpha_K$ lifts to $\kappa_K\in K_3(K)=K_3(\cO_K)$ with free class $\Psi(\bar\beta)$.
+
+All symbols and units in $\alpha_K$ and $\alpha_H$ are defined over the local rings $\cO_{K,\mathfrak r}$ and $\cO_{H,\mathfrak p_H}$, and $\kappa_K,\kappa_H$ lift to these local rings by localization and $K_2(\F_7)=0$. Apply Lemma~\ref{lem:reduction} to the open sets obtained by removing $t,s$ and $w,w^4$ respectively; in the second case the two sections meet in the closed fibre, which the lemma allows. After reduction and restriction we work in the common group
+\[
+\cK=K_2\bigl(X_{\F_7}\setminus\{3,4\};D_{\F_7}\bigr).
+\]
+Let $r_K,r_H\in K_3(\F_7)$ be the reductions. Since the same universal symbol is used throughout: $q_w$ and $q_{w^4}$ both reduce to $q_4$ (as $w\equiv4$ and $w^4\equiv4\pmod{\mathfrak p_H}$), while $q_t,q_s$ reduce to $q_3,q_4$ (as $t\equiv3$, $s\equiv4\pmod{\mathfrak r}$). Both cup-product constants reduce to $4$, which has order $3$ in $\F_7^\times$.
+
+The relative localization sequence is
+\[
+0\to K_3(\F_7)\xrightarrow{\ \iota\ }\cK\to(\F_7^\times)^2\to0,
+\]
+because $K_2(\F_7)=0$; the last map records the residues at $3$ and $4$. Since $(1-3)^6=(1-4)^3=1$ in $\F_7$, there are unique $\mu,\nu\in K_3(\F_7)$ with $\iota(\mu)=6q_3$ and $\iota(\nu)=3q_4$. Multiplying the reduced expressions by $3$ kills the cup products (as $4^3=1$) and gives
+\[
+3\iota(r_K)=12q_3+3q_4=\iota(2\mu+\nu),\qquad3\iota(r_H)=3(16-1)q_4=45q_4=\iota(15\nu).
+\]
+Injectivity of $\iota$ gives $3r_K=2\mu+\nu$ and $3r_H=15\nu$, hence $r_K\equiv\nu\equiv r_H\pmod{2K_3(\F_7)}$. Lemma~\ref{lem:aux} makes this common class nonzero, and naturality of the Chern class together with Proposition~\ref{prop:chern} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:K3}]
+Proposition~\ref{prop:j2power} gives $j=2^a$, and Propositions~\ref{prop:chern} and~\ref{prop:parity} give $a=0$, so $\Psi$ is an isomorphism. Then \eqref{eq:n} gives $R_2(K)=V/(2\pi)$. The torsion statement is Proposition~\ref{prop:j2power}, and \eqref{eq:zeta} gives $\zeta_K'(-1)=V/(12\pi)=R_2(K)/6$.
+\end{proof}
+
+%======================================================================
+\appendix
+\section{Finite specialization characters}\label{app:weights}
+%======================================================================
+
+For each pair $(q,N)$ the entries of $w_{q,N}$ are indexed by $0,1,\dots,q-1$ and read in $\Z/N\Z$:
+\begin{align*}
+w_{7,4}&=(0,0,2,1,2,3,2),\\
+w_{17,3}&=(0,0,0,2,2,2,1,1,2,0,1,2,2,1,1,1,0),\\
+w_{19,5}&=(0,0,0,4,2,3,2,4,1,4,0,1,4,1,3,2,3,1,0),\\
+w_{13,7}&=(0,0,0,6,2,6,6,0,1,1,5,1,0),\\
+w_{43,11}&=(0,0,0,10,2,5,10,4,10,5,10,9,6,1,2,\ 10,5,10,5,10,5,10,0,1,6,1,6,1,6,1,\\
+&\qquad\ 9,10,5,2,1,6,1,7,1,6,9,1,0).
+\end{align*}
+Each row satisfies the identities \eqref{eq:weights}, verified by substitution with all arguments computed in $\F_q$ and values reduced modulo $N$. They are finite certificates for the homomorphisms of Proposition~\ref{prop:smallprimes}; the value on $\beta$ is $4w(\bar t)-w(\bar t^2)$.
+
+\section{The signed triangulation certificate}\label{app:triangulation}
+
+All identities below hold in the field $L$ of \eqref{eq:P6}. Set
+\[
+\begin{gathered}
+u=\frac{p_2(r)}{53},\qquad u'=\frac{-1-5r+22r^2-36r^3+28r^4-8r^5}2,\\
+u''=\frac{27-104r+412r^2-644r^3+512r^4-160r^5}{77},
+\end{gathered}
+\]
+with $p_2$ as in \eqref{eq:AB} and $c$ as in \eqref{eq:P6}. The ordered vertex coordinates in $\mathbb P^1(L)$ are
+\begin{equation}\label{eq:vertices}
+\begin{array}{cccccc}
+\toprule
+i&z_{i0}&z_{i1}&z_{i2}&z_{i3}&\text{shape}\\
+\midrule
+0&u&c&0&u'&\hat c\\
+1&c&1&u''&1/2&r\\
+2&1/2&0&u&c&1-r\\
+3&\infty&2c&c&1&b\\
+4&c&1&1/2&0&b\\
+5&\infty&0&1&c&c\\
+\bottomrule
+\end{array}
+\end{equation}
+with the cross-ratio convention $[z_0,z_1;z_2,z_3]=(z_0-z_2)(z_1-z_3)/((z_0-z_3)(z_1-z_2))$, interpreted as usual at $\infty$.
+
+The face pairings: an entry $j/\pi$ in column $k$ identifies the face of tetrahedron $i$ opposite vertex $k$ with the face of tetrahedron $j$ opposite vertex $\pi(k)$; the four digits of $\pi$ are $\pi(0),\dots,\pi(3)$.
+\[
+\begin{array}{ccccc}
+\toprule
+i\backslash k&0&1&2&3\\
+\midrule
+0&1/0132&2/0132&1/2310&2/2310\\
+1&0/0132&0/3201&4/0132&3/0132\\
+2&0/3201&0/0132&4/2310&3/2310\\
+3&2/3201&5/0132&1/0132&5/1023\\
+4&5/2310&2/3201&5/3201&1/0132\\
+5&4/2310&3/0132&4/3201&3/1023\\
+\bottomrule
+\end{array}
+\]
+This is the standard labelled triangulation of $s781$, with combinatorial isomorphism signature \texttt{gLLMQbeefffehhqxhqq}. The filling in the standard census peripheral basis is $(-1,2)$; the decorated signature is \texttt{gLLMQbeefffehhqxhqq\_BbBa(-1,2)}.
+
+For each directed pairing $(i,k)$ let $g_{i,k}$ be the projective map taking $z_{j,\pi(h)}$ to $z_{i,h}$ for all $h\ne k$; three distinct points determine it. Define $g_1,\dots,g_5$ as the maps of the pairings $(i,k)=(0,0),(1,1),(3,0),(3,2),(2,1)$, respectively. Then every pairing map is encoded by
+\begin{equation}\label{eq:encoding}
+\begin{array}{ccccc}
+\toprule
+i\backslash k&0&1&2&3\\
+\midrule
+0&1&-5&-2&0\\
+1&-1&2&0&-4\\
+2&0&5&0&-3\\
+3&3&0&4&1\\
+4&-1&0&0&0\\
+5&0&0&1&-1\\
+\bottomrule
+\end{array}
+\end{equation}
+where an entry $e>0$ means $g_e$, $e<0$ means $g_{|e|}^{-1}$, and $0$ means the identity; substitution in \eqref{eq:vertices} verifies every face equality. As projective classes, $A=g_1^{-1}$ and $B=g_3^{-1}g_1^2$.
+
+With $(z_0,\dots,z_5)=(\hat c,r,1-r,b,b,c)$, the six edge equations and the filling equation read $\prod_jz_j^{U_{ij}}(1-z_j)^{W_{ij}}=\eta_i$, with
+\[
+\begin{array}{c|rrrrrr|rrrrrr|r}
+i&\multicolumn{6}{c|}{U_i}&\multicolumn{6}{c|}{W_i}&\eta_i\\
+\hline
+0&2&1&1&0&0&0&0&0&0&0&0&0&1\\
+1&0&-2&-2&0&0&0&-2&2&2&-1&-1&0&1\\
+2&-1&0&0&0&-2&0&1&-1&-1&0&2&-1&-1\\
+3&-1&0&0&-2&0&0&1&-1&-1&2&0&-1&-1\\
+4&0&1&1&2&2&2&0&0&0&0&0&0&1\\
+5&0&0&0&0&0&-2&0&0&0&-1&-1&2&1\\
+6&1&-2&0&1&1&1&-2&1&3&-1&-1&0&1
+\end{array}
+\]
+For the filled presentation write $a,b$ for $A,B$ and capitals for inverses. The relators are
+\[
+aBabbaaabbaBabab,\qquad aabbaBabbaabABAb ;
+\]
+they follow by eliminating face generators in the dual-cell presentation with the filling relation, and both evaluate to the identity for \eqref{eq:AB}. Together with \eqref{eq:traces} and \eqref{eq:ABwords}, these data give the exact holonomy comparison used in Proposition~\ref{prop:regulator}.
+
+\section{A rational bound for the auxiliary index}\label{app:bound}
+
+Set $z=w^{-1}=(1-w)/2$ and $z_4=w^{-4}=(-1+3w)/16$. For $u\in H$ write $u^n=a_n(u)+b_n(u)w$ with $a_n(u),b_n(u)\in\Q$ (computed with $w^2=w-2$), and $B_N(u)=\sum_{n=1}^Nb_n(u)/n^2$. Since $|z|=1/\sqrt2<3/4$ and $|z_4|=1/4$, the dilogarithm series has remainder bounded by $e_N(\varrho)=\varrho^{N+1}/((N+1)^2(1-\varrho))$ when $|u|\le\varrho<1$. Using $D(u^{-1})=-D(u)$, $\operatorname{Im}w=\sqrt7/2$, $1-z=(3+\sqrt{-7})/4$ and $1-z_4=(31-3\sqrt{-7})/32$,
+\[
+\begin{gathered}
+\frac{D(\theta)}{\sqrt7}=-8B_N(z)+\frac12B_N(z_4)+8\log2\,\frac{\arctan(\sqrt7/3)}{\sqrt7}+2\log2\,\frac{\arctan(3\sqrt7/31)}{\sqrt7}+\varepsilon_N,\\
+|\varepsilon_N|<\frac{16e_N(3/4)+e_N(1/4)}2 .
+\end{gathered}
+\]
+For $7c^2<1$, the partial sums $A_M(c)=\sum_{k=0}^{M-1}(-1)^k7^kc^{2k+1}/(2k+1)$ and $A_{M+1}(c)$ bracket $\arctan(c\sqrt7)/\sqrt7$. Also $\ell_{L'}=2\sum_{k=0}^{L'-1}1/((2k+1)3^{2k+1})$ satisfies $0<\log2-\ell_{L'}<2\cdot3^{-(2L'+1)}/((2L'+1)(1-1/9))$, and $T_P=\sum_{n\le P}\chi_{-7}(n)/n^2$ satisfies $|L(2,\chi_{-7})-T_P|<1/P$. Taking $N=M=L'=P=16$ in these rational bounds gives
+\[
+6<\frac{D(\theta)}{\sqrt7}<7,\qquad1<L(2,\chi_{-7})<\frac32 .
+\]
+In particular $D(\theta)>0$ and $2<16/7<J_H<4$, so the integrality of \eqref{eq:JH} gives $J_H=3$.
+
+\section{Verification scripts}\label{app:verification}
+
+The accompanying repository contains Python scripts (standard library only); \texttt{python3 verification/run\_all.py} runs them. They check, in exact arithmetic where possible: the identities \eqref{eq:units} and the boundaries of Proposition~\ref{prop:beta2gamma} in the symmetric tensor quotient; the $7$-adic character; identity \eqref{eq:eta}; all rows of Appendix~\ref{app:weights} against \eqref{eq:weights} and the values on $\beta$; the entire certificate of Appendix~\ref{app:triangulation} over $L$ (shapes, face pairings and their encoding, edge and filling equations, trace triple, relators and \eqref{eq:ABwords}); $V=D(\beta)$ and the dilogarithm sum of the shapes; $\zeta_K(2)$ from its Euler product (agreement with Proposition~\ref{prop:regulator} to $2\cdot10^{-8}$); the splitting of primes in $K$ and $E$; the determinants in Lemma~\ref{lem:descent}; the square-class and $\F_7$ arithmetic of Section~\ref{sec:comparison}; and the rational bounds of Appendix~\ref{app:bound}. The scripts do not check the cited theorems on $K$-theory and Iwasawa theory.
+
+%======================================================================
+\section*{Declarations}
+%======================================================================
+\textbf{Author contributions.} Sumit Kumar Jha is the sole author and is responsible for the mathematical content, computational verification, interpretation, writing and final approval of the manuscript.\\
+\textbf{Competing interests.} The author declares no competing interests.\\
+\textbf{Data availability.} The finite certificates are in the appendices; machine-readable data and verification scripts are available at \url{https://github.com/ramanujamath/tribonacci-field-primitive-bloch-class}.
+
+\begin{thebibliography}{20}
+
+\bibitem{BelabasGangl}
+K.~Belabas and H.~Gangl, Generators and relations for $K_2\mathcal O_F$, \emph{K-Theory} \textbf{31} (2004), 195--231.
+
+\bibitem{BrowkinGangl}
+J.~Browkin and H.~Gangl, Tame kernels and second regulators of number fields and their subfields, \emph{J. K-Theory} \textbf{12} (2013), 137--165.
+
+\bibitem{BdJG}
+D.~Burns, R.~de~Jeu and H.~Gangl, On special elements in higher algebraic $K$-theory and the Lichtenbaum--Gross conjecture, \emph{Adv. Math.} \textbf{230} (2012), 1502--1529.
+
+\bibitem{BdJGRY}
+D.~Burns, R.~de~Jeu, H.~Gangl, A.~D. Rahm and D.~Yasaki, Hyperbolic tessellations and generators of $K_3$ for imaginary quadratic fields, \emph{Forum Math. Sigma} \textbf{9} (2021), e40; arXiv:1909.09091.
+
+\bibitem{BurnsFlach}
+D.~Burns and M.~Flach, Tamagawa numbers for motives with (non-commutative) coefficients, \emph{Doc. Math.} \textbf{6} (2001), 501--570.
+
+\bibitem{CLLM}
+A.~Champanerkar, J.~Lewis, M.~Lipyanskiy and S.~Meltzer, Exceptional regions and associated exceptional hyperbolic 3-manifolds, with an appendix by A.~W. Reid, \emph{Experiment. Math.} \textbf{16} (2007), 107--118.
+
+\bibitem{EvinkHelminck}
+T.~Evink and P.~A. Helminck, Tribonacci numbers and primes of the form $p=x^2+11y^2$, \emph{Math. Slovaca} \textbf{69} (2019), 521--532.
+
+\bibitem{GuoQin}
+X.~Guo and H.~Qin, The extended Bloch groups of biquadratic and dihedral number fields, \emph{J. Pure Appl. Algebra} \textbf{222} (2018), 3968--3981.
+
+\bibitem{Huang}
+W.~Huang, A full-rank subgroup of Bloch groups of CM fields, preprint, arXiv:2507.05792v2, 2025.
+
+\bibitem{Hutchinson}
+K.~Hutchinson, A refined Bloch group and the third homology of $\mathrm{SL}_2$ of a field, \emph{J. Pure Appl. Algebra} \textbf{217} (2013), 2003--2035.
+
+\bibitem{JL}
+J.~Johnson-Leung, The local equivariant Tamagawa number conjecture for almost abelian extensions, in \emph{Women in Numbers 2}, Contemp. Math. \textbf{606}, Amer. Math. Soc., 2013, 1--27; arXiv:1307.2607.
+
+\bibitem{JLK}
+J.~Johnson-Leung and G.~Kings, On the equivariant main conjecture for imaginary quadratic fields, \emph{J. Reine Angew. Math.} \textbf{653} (2011), 75--114; arXiv:0804.2828.
+
+\bibitem{JonesReid}
+K.~N. Jones and A.~W. Reid, Vol3 and other exceptional hyperbolic 3-manifolds, \emph{Proc. Amer. Math. Soc.} \textbf{129} (2001), 2175--2185.
+
+\bibitem{Levine}
+M.~Levine, The indecomposable $K_3$ of fields, \emph{Ann. Sci. \'Ec. Norm. Sup\'er. (4)} \textbf{22} (1989), 255--344.
+
+\bibitem{NeumannYang}
+W.~D. Neumann and J.~Yang, Bloch invariants of hyperbolic 3-manifolds, \emph{Duke Math. J.} \textbf{96} (1999), 29--59.
+
+\bibitem{OV}
+H.~Oukhaba and S.~Vigui\'e, On the $\mu$-invariant of Katz $p$-adic $L$-functions attached to imaginary quadratic fields, \emph{Forum Math.} \textbf{28} (2016), 507--525; arXiv:1311.3565.
+
+\bibitem{Suslin}
+A.~A. Suslin, $K_3$ of a field, and the Bloch group, \emph{Proc. Steklov Inst. Math.} (1991), no.~4, 217--239.
+
+\bibitem{VezzosiVistoli}
+G.~Vezzosi and A.~Vistoli, Higher algebraic $K$-theory for actions of diagonalizable groups, \emph{Invent. Math.} \textbf{153} (2003), 1--44; corrected version arXiv:math/0107174v6.
+
+\bibitem{Zagier}
+D.~Zagier, Hyperbolic manifolds and special values of Dedekind zeta-functions, \emph{Invent. Math.} \textbf{83} (1986), 285--301.
+
+\bibitem{Zickert}
+C.~K. Zickert, The extended Bloch group and algebraic $K$-theory, \emph{J. Reine Angew. Math.} \textbf{704} (2015), 21--54.
+
+\end{thebibliography}
+
+\end{document}
